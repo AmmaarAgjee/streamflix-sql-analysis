@@ -1,0 +1,36 @@
+Question
+
+How can we use a CTE in SQL to calculate the total number of minutes each user has watched?
+
+SQL Query
+
+WITH user_watch_time AS (
+    SELECT
+        users.user_id,
+        users.full_name,
+        COALESCE(SUM(views.minutes_watched), 0) AS total_minutes
+    FROM users
+    LEFT JOIN views
+        ON users.user_id = views.user_id
+    GROUP BY users.user_id, users.full_name
+)
+SELECT
+    full_name,
+    total_minutes
+FROM user_watch_time
+WHERE total_minutes > (
+    SELECT AVG(total_minutes)
+    FROM user_watch_time
+);
+
+Explanation
+
+A CTE is a way of breaking a big SQL query into smaller parts. It starts with the word WITH, and we give the temporary result a name so we can use it later.
+
+In this example, we first calculate how many minutes each user has watched. We call this result user_watch_time. After that, the main query looks at those results and shows only the users who watched more minutes than the average.
+
+Basically, instead of trying to do everything in one big query, we split the work into smaller steps. This makes the query easier to read and understand.
+
+My Experience and Challenges
+
+I found CTEs a bit confusing at first because I wasn’t used to seeing SQL queries written with the WITH command. I struggled to understand why we needed to create a temporary result before writing the main query. Sometimes I would look at the query and not understand which part runs first or how the different parts connect. Missing almost two months of classes also affected my understanding of these topics. I’ve been trying to improve by reading through the resources and looking at examples that explain each step. I am still learning how CTEs work, but I am starting to understand that they help make longer queries easier to organise.
