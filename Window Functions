@@ -1,0 +1,28 @@
+Question
+
+How can we use SQL window functions to rank users based on the total number of minutes they have watched?
+
+SQL Query
+
+SELECT
+    users.full_name,
+    SUM(views.minutes_watched) AS total_minutes,
+    RANK() OVER (
+        ORDER BY SUM(views.minutes_watched) DESC
+    ) AS user_rank
+FROM users
+JOIN views
+    ON users.user_id = views.user_id
+GROUP BY users.user_id, users.full_name;
+
+Explanation
+
+This query uses a window function to put users in order based on how many minutes they have watched. The SUM() function adds up all the minutes each person has watched. The RANK() function then gives each user a position, starting with the person who watched the most.
+
+The OVER() part tells SQL how to do the ranking. In this case, we use ORDER BY to arrange the users from the highest number of minutes to the lowest.
+
+Basically, we are asking SQL to add up everyone’s watching time and give them a ranking, almost like a leaderboard.
+
+My Experience and Challenges
+
+I found window functions a little confusing because they are different from some of the SQL functions I had worked with before. I struggled to understand what the OVER() part actually does and why it is needed. I also found it difficult to understand how RANK() works with other functions like SUM(). After going through the learning resources and examples, I am starting to understand that window functions allow us to compare information and rank results without removing the individual records. I still need more practice with this topic, but I am getting a better understanding of how it works
