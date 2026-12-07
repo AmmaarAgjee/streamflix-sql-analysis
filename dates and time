@@ -1,0 +1,22 @@
+Question
+
+How can we use SQL date and time functions to extract information such as the month and year from a date?
+
+SQL Query
+
+SELECT
+    full_name,
+    signup_date,
+    strftime('%m', signup_date) AS signup_month,
+    strftime('%Y', signup_date) AS signup_year
+FROM users;
+
+Explanation
+
+This query uses SQL to look at dates and get information from them. The strftime() function helps us take a date and get certain parts of it, such as the month and year.
+
+For example, if someone signed up on 20 March 2025, SQL can show the month as 03 and the year as 2025. Basically, we are asking SQL to look at a date and tell us when something happened.
+
+My Experience and Challenges
+
+I found this topic quite difficult because I am still trying to understand how SQL works and how the different functions are used. Sometimes I understand what a function does, but I struggle to remember how to use it correctly. Missing almost two months of classes also made things harder because I missed some important lessons and explanations. I have been trying to catch up by going through the resources provided and looking at examples to help me understand better. I cannot say that I completely understand everything yet, but I am putting in the effort and trying to improve my knowledge of SQL.
