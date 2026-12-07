@@ -1,0 +1,31 @@
+Question
+
+How can we use SQL window functions to compare a user’s current viewing time with their previous viewing time?
+
+SQL Query
+
+SELECT
+    users.full_name,
+    views.watch_date,
+    views.minutes_watched,
+    LAG(views.minutes_watched) OVER (
+        PARTITION BY users.user_id
+        ORDER BY views.watch_date
+    ) AS previous_viewing_time
+FROM users
+JOIN views
+    ON users.user_id = views.user_id;
+
+Explanation
+
+This query uses a function called LAG(). It allows SQL to look at the previous row and compare it with the current one.
+
+In this example, we look at how many minutes a user watched on a particular date and compare it with how many minutes they watched the time before.
+
+The PARTITION BY command separates the information for each user, so SQL compares each person’s viewing history separately. The ORDER BY command puts the viewing dates in the correct order.
+
+Basically, it’s like looking at what someone watched today and comparing it with what they watched previously.
+
+My Experience and Challenges
+
+I found this topic challenging because I was not familiar with functions like LAG() and how they work with OVER(). At first, I struggled to understand how SQL could look at a previous row and compare it with the current one. I also found PARTITION BY a little confusing because I had to understand how SQL separates information into different groups. After going through the examples and learning resources, I am starting to understand how these functions can be used to compare information. I still need more practice, but I have a better idea of what these functions do and why they are useful.
